@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BELAJAR DAN BERMAIN</title>
+  <style>
+    :root {
+      --bg-sky: #e8f7ff;
+      --bg-cream: #fffdf5;
+      --card-bg: #ffffff;
+      --text-dark: #2c3e50;
+      --text-soft: #5c6f84;
+      --primary: #ff6b8b;
+      --primary-dark: #e04d6d;
+      --secondary: #4ecdc4;
+      --secondary-dark: #35b2a9;
+      --accent-yellow: #ffd166;
+      --accent-blue: #4ea8de;
+      --accent-purple: #9b5de5;
+      --accent-green: #52b788;
+      --accent-orange: #ff9f1c;
+      --shadow-soft: 0 8px 20px rgba(44, 62, 80, 0.1);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --font-round: 'Nunito', 'Fredoka', 'Comic Sans MS', 'Chalkboard SE', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-round);
+      color: var(--text-dark);
+      background: linear-gradient(180deg, #dff4ff 0%, #fff8e7 55%, #ffeef4 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Decorative floating clouds */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 50px;
+      animation: floatCloud 24s linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud-1 { width: 120px; height: 42px; top: 8%; left: -140px; animation-duration: 28s; }
+    .cloud-1::before { width: 55px; height: 55px; top: -25px; left: 18px; }
+    .cloud-1::after { width: 42px; height: 42px; top: -18px; right: 18px; }
+    .cloud-2 { width: 150px; height: 50px; top: 22%; left: -180px; animation-duration: 36s; animation-delay: 8s; opacity: 0.65; }
+    .cloud-2::before { width: 68px; height: 68px; top: -32px; left: 24px; }
+    .cloud-2::after { width: 50px; height: 50px; top: -22px; right: 24px; }
+
+    @keyframes floatCloud {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 240px)); }
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg); }
+      75% { transform: rotate(6deg); }
+    }
+
+    @keyframes starBurst {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(220deg); opacity: 0; }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 14px 36px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      border: 3px solid #ffffff;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffd166, #ff9f1c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 #e0860d;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(1rem, 2.8vw, 1.35rem);
+      font-weight: 900;
+      color: #ff5d8f;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+      text-shadow: 1px 1px 0 #ffe5ec;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+      color: #fff;
+    }
+    .pill-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-home { background: #4ea8de; }
+    .btn-sound { background: #52b788; }
+    .btn-sound.off { background: #9aa5b1; }
+    .btn-music { background: #9b5de5; }
+    .btn-music.off { background: #9aa5b1; }
+
+    .star-badge {
+      background: #fff3bf;
+      color: #b86b00;
+      border: 2px solid #ffd166;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Mascot Banner */
+    .mascot-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #fff7d6 100%);
+      border: 3px solid #ffe08a;
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mascot-avatar {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      animation: bounceSlow 3s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .mascot-bubble {
+      background: #ffffff;
+      border: 2px solid #ffd166;
+      border-radius: 18px;
+      padding: 10px 16px;
+      font-size: clamp(0.95rem, 2.4vw, 1.12rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      flex: 1;
+      line-height: 1.35;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      animation: popIn 0.28s ease;
+    }
+    .view.active {
+      display: block;
+    }
+
+    /* Home Grid */
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-card {
+      border: 4px solid #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      color: #ffffff;
+      box-shadow: 0 9px 0 rgba(0, 0, 0, 0.14), var(--shadow-soft);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 170px;
+    }
+    .menu-card:hover { transform: translateY(-4px); }
+    .menu-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .card-angka { background: linear-gradient(135deg, #ff758f, #ff4d6d); }
+    .card-huruf { background: linear-gradient(135deg, #4ea8de, #2b82c9); }
+    .card-warna { background: linear-gradient(135deg, #ffd166, #f79d00); color: #3d2800; }
+    .card-mewarnai { background: linear-gradient(135deg, #52b788, #2d936c); }
+    .card-game { background: linear-gradient(135deg, #9b5de5, #7234bd); }
+    .card-bebas { background: linear-gradient(135deg, #4ecdc4, #26a69a); }
+
+    .menu-icon {
+      font-size: 3.3rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.15));
+    }
+    .menu-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin: 0;
+    }
+    .menu-desc {
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0.94;
+      margin: 0;
+    }
+
+    /* Section Panel */
+    .panel {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      border: 3px solid #ffffff;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+      font-weight: 900;
+      margin: 0;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Big Selector Grids */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip-btn {
+      border: 3px solid #ffffff;
+      border-radius: 16px;
+      padding: 10px 4px;
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+      transition: transform 0.1s ease;
+    }
+    .chip-btn:active { transform: translateY(3px); }
+    .chip-btn.selected {
+      outline: 4px solid #2c3e50;
+      transform: scale(1.06);
+    }
+
+    /* Split Learning Stage */
+    .learn-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .display-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #f0f9ff 100%);
+      border: 3px solid #bde0fe;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .giant-symbol {
+      font-size: clamp(4.5rem, 12vw, 7rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: #ff4d6d;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.15s ease;
+      text-shadow: 0 5px 0 rgba(255, 77, 109, 0.18);
+    }
+    .giant-symbol:active { transform: scale(1.08); }
+
+    .word-label {
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      font-weight: 900;
+      color: #2b82c9;
+      margin: 6px 0 12px;
+      letter-spacing: 1px;
+    }
+
+    .count-objects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      min-height: 76px;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 2px dashed #a2d2ff;
+      margin-bottom: 14px;
+    }
+
+    .count-item {
+      font-size: 2rem;
+      line-height: 1.1;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .count-item:active { transform: scale(1.25); }
+
+    .letter-example-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 2px dashed #a2d2ff;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .letter-example-emoji {
+      font-size: 3.4rem;
+      line-height: 1;
+    }
+    .letter-example-word {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #ff6b00;
+    }
+
+    /* Action Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .big-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16);
+      transition: transform 0.1s ease;
+    }
+    .big-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    .bg-blue { background: #4ea8de; }
+    .bg-green { background: #52b788; }
+    .bg-red { background: #ff5d8f; }
+    .bg-orange { background: #ff9f1c; }
+    .bg-purple { background: #9b5de5; }
+
+    /* Writing Canvas Box */
+    .canvas-card {
+      background: #ffffff;
+      border: 3px solid #ffd166;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .canvas-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      margin: 0 0 10px;
+      color: var(--text-dark);
+    }
+
+    .draw-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      background: #fffef9;
+      border: 3px solid #e2e8f0;
+      border-radius: 20px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .draw-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+      color: var(--text-dark);
+    }
+    .feedback-box.good { background: #d8f3dc; color: #1b4332; }
+    .feedback-box.try { background: #fff3cd; color: #664d03; }
+
+    /* Case Toggle for Letters */
+    .toggle-group {
+      display: inline-flex;
+      background: #edf2f7;
+      padding: 5px;
+      border-radius: 16px;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .toggle-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-soft);
+    }
+    .toggle-btn.active {
+      background: #4ea8de;
+      color: #ffffff;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    /* Colors Grid */
+    .colors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .color-card {
+      background: #ffffff;
+      border: 3px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .color-card:hover { transform: translateY(-3px); }
+    .color-card:active { transform: scale(0.96); }
+
+    .color-swatch {
+      width: 100%;
+      height: 74px;
+      border-radius: 16px;
+      border: 3px solid rgba(0, 0, 0, 0.12);
+      margin-bottom: 10px;
+    }
+    .color-name {
+      font-size: 1.18rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .color-examples {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      min-height: 36px;
+    }
+
+    /* Coloring Module */
+    .coloring-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 760px) {
+      .coloring-layout {
+        grid-template-columns: 230px 1fr;
+        align-items: start;
+      }
+    }
+
+    .template-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tpl-btn {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tpl-btn.active {
+      background: #ffd166;
+      border-color: #f79d00;
+      color: #3d2800;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 8px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 18px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .swatch-dot {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      margin: 0 auto;
+      transition: transform 0.12s ease;
+    }
+    .swatch-dot.active {
+      outline: 4px solid #2c3e50;
+      transform: scale(1.14);
+    }
+
+    .svg-stage {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+    .svg-stage svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      max-height: 380px;
+    }
+    .paintable {
+      cursor: pointer;
+      transition: opacity 0.12s ease;
+    }
+    .paintable:hover {
+      opacity: 0.88;
+    }
+
+    /* Games Module */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .game-tab {
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 10px 8px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+    .game-tab.active {
+      background: #9b5de5;
+      color: #ffffff;
+      border-color: #7234bd;
+    }
+
+    .game-box {
+      background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
+      border: 3px solid #d8b4fe;
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-prompt {
+      font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+      font-weight: 900;
+      margin-bottom: 14px;
+      color: #4c1d95;
+    }
+
+    .game-visual {
+      font-size: 2.5rem;
+      margin: 10px auto 18px;
+      padding: 14px;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 2px dashed #c084fc;
+      max-width: 480px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .game-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .option-btn {
+      border: 3px solid #ffffff;
+      border-radius: 20px;
+      padding: 18px 12px;
+      font-family: inherit;
+      font-size: 1.65rem;
+      font-weight: 900;
+      cursor: pointer;
+      background: #ffffff;
+      color: var(--text-dark);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 92px;
+    }
+    .option-btn:active { transform: translateY(3px); }
+    .option-btn.correct { background: #52b788; color: #ffffff; }
+    .option-btn.wrong { background: #ff5d8f; color: #ffffff; animation: wiggle 0.35s ease; }
+
+    /* Free Draw Canvas */
+    .freedraw-wrap {
+      width: 100%;
+      height: 390px;
+      background: #ffffff;
+      border: 3px solid #94a3b8;
+      border-radius: 22px;
+      overflow: hidden;
+      touch-action: none;
+      margin-top: 12px;
+    }
+    .freedraw-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .brush-sizes {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .size-btn {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .size-btn.active {
+      background: #4ecdc4;
+      color: #ffffff;
+      border-color: #26a69a;
+    }
+
+    /* Star Overlay */
+    .star-fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .fx-star {
+      position: fixed;
+      font-size: 2.1rem;
+      animation: starBurst 0.9s ease-out forwards;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #2c3e50;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      z-index: 1000;
+      transition: transform 0.25s ease;
+      text-align: center;
+      max-width: 90vw;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+  </div>
+
+  <div class="star-fx-layer" id="starFxLayer"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 64 64">
+            <polygon points="32,4 40,22 60,24 45,38 49,58 32,48 15,58 19,38 4,24 24,22" fill="#ffffff" stroke="#ff6b00" stroke-width="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">BELAJAR DAN BERMAIN</div>
+          <div class="brand-sub">Belajar Sambil Bermain (Usia 2–6 Tahun)</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <span class="star-badge" title="Total Bintang Kamu">⭐ <span id="totalStars">0</span></span>
+        <button class="pill-btn btn-home" id="btnHome" style="display:none;">🏠 Beranda</button>
+        <button class="pill-btn btn-sound" id="btnSound">🔊 Suara: ON</button>
+        <button class="pill-btn btn-music off" id="btnMusic">🎵 Musik: OFF</button>
+      </div>
+    </header>
+
+    <!-- Cute Mascot Banner -->
+    <section class="mascot-bar">
+      <div class="mascot-avatar" id="mascotAvatar" title="Sentuh Maskot!" role="button" tabindex="0">
+        <svg viewBox="0 0 120 120" width="72" height="72">
+          <circle cx="28" cy="30" r="16" fill="#ff9f1c" stroke="#2c3e50" stroke-width="4"/>
+          <circle cx="28" cy="30" r="8" fill="#ffd166"/>
+          <circle cx="92" cy="30" r="16" fill="#ff9f1c" stroke="#2c3e50" stroke-width="4"/>
+          <circle cx="92" cy="30" r="8" fill="#ffd166"/>
+          <circle cx="60" cy="64" r="42" fill="#ffd166" stroke="#2c3e50" stroke-width="4"/>
+          <ellipse cx="60" cy="74" rx="22" ry="17" fill="#fff8e7"/>
+          <circle cx="44" cy="56" r="6" fill="#2c3e50"/>
+          <circle cx="46" cy="54" r="2" fill="#ffffff"/>
+          <circle cx="76" cy="56" r="6" fill="#2c3e50"/>
+          <circle cx="78" cy="54" r="2" fill="#ffffff"/>
+          <ellipse cx="34" cy="68" rx="7" ry="4" fill="#ff758f" opacity="0.65"/>
+          <ellipse cx="86" cy="68" rx="7" ry="4" fill="#ff758f" opacity="0.65"/>
+          <ellipse cx="60" cy="68" rx="6" ry="4" fill="#2c3e50"/>
+          <path d="M51 77 Q60 86 69 77" fill="none" stroke="#2c3e50" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="mascot-bubble" id="mascotText">
+        Halo! Selamat datang di Belajar dan Bermain! Ayo kita belajar angka, huruf, warna, dan bermain bersama!
+      </div>
+    </section>
+
+    <!-- HOME VIEW -->
+    <main id="view-home" class="view active">
+      <div class="home-grid">
+        <button class="menu-card card-angka" data-nav="angka">
+          <div class="menu-icon">🔢</div>
+          <h2 class="menu-title">Belajar Angka</h2>
+          <p class="menu-desc">Angka 1–20, berhitung &amp; latihan menulis</p>
+        </button>
+        <button class="menu-card card-huruf" data-nav="huruf">
+          <div class="menu-icon">🔤</div>
+          <h2 class="menu-title">Belajar Huruf</h2>
+          <p class="menu-desc">Alfabet A–Z, contoh kata &amp; menebalkan</p>
+        </button>
+        <button class="menu-card card-warna" data-nav="warna">
+          <div class="menu-icon">🎨</div>
+          <h2 class="menu-title">Belajar Warna</h2>
+          <p class="menu-desc">12 warna cerah &amp; contoh bendanya</p>
+        </button>
+        <button class="menu-card card-mewarnai" data-nav="mewarnai">
+          <div class="menu-icon">🖍️</div>
+          <h2 class="menu-title">Latihan Mewarnai</h2>
+          <p class="menu-desc">Warnai ayam, ikan, rumah, mobil &amp; lainnya</p>
+        </button>
+        <button class="menu-card card-game" data-nav="game">
+          <div class="menu-icon">🎮</div>
+          <h2 class="menu-title">Permainan Edukasi</h2>
+          <p class="menu-desc">Tebak angka, huruf, warna &amp; berhitung</p>
+        </button>
+        <button class="menu-card card-bebas" data-nav="bebas">
+          <div class="menu-icon">✏️</div>
+          <h2 class="menu-title">Menulis Bebas</h2>
+          <p class="menu-desc">Kanvas menggambar bebas &amp; simpan karya</p>
+        </button>
+      </div>
+    </main>
+
+    <!-- 1. BELAJAR ANGKA -->
+    <section id="view-angka" class="view">
+      <div class="panel">
+        <div class="section-header">
+          <h2 class="section-title">🔢 Belajar Angka (1–20)</h2>
+          <button class="big-btn bg-blue" id="btnSpeakNumber">🔊 Dengarkan Angka</button>
+        </div>
+
+        <div class="chip-grid" id="numberGrid"></div>
+
+        <div class="learn-stage">
+          <div class="display-card">
+            <div class="giant-symbol" id="numGiant">1</div>
+            <div class="word-label" id="numWord">1 = SATU</div>
+            <div class="count-objects" id="numObjects"></div>
+            <div class="btn-row">
+              <button class="big-btn bg-orange" id="btnCountAloud">👏 Hitung Bersama</button>
+            </div>
+          </div>
+
+          <div class="canvas-card">
+            <h3 class="canvas-title">✏️ Ayo Latihan Menulis Angka</h3>
+            <div class="draw-wrap">
+              <canvas id="numCanvas"></canvas>
+            </div>
+            <div class="btn-row">
+              <button class="big-btn bg-red" id="btnNumClear">🗑️ Hapus</button>
+              <button class="big-btn bg-blue" id="btnNumRepeat">🔄 Ulangi</button>
+              <button class="big-btn bg-green" id="btnNumCheck">✅ Periksa Tulisan</button>
+            </div>
+            <div class="feedback-box" id="numFeedback">Ikuti garis putus-putus dengan jarimu ya!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BELAJAR HURUF -->
+    <section id="view-huruf" class="view">
+      <div class="panel">
+        <div class="section-header">
+          <h2 class="section-title">🔤 Belajar Huruf (A–Z)</h2>
+          <button class="big-btn bg-blue" id="btnSpeakLetter">🔊 Dengarkan Huruf</button>
+        </div>
+
+        <div class="chip-grid" id="letterGrid"></div>
+
+        <div class="learn-stage">
+          <div class="display-card">
+            <div class="giant-symbol" id="letterGiant">Aa</div>
+            <div class="word-label" id="letterWord">A = AYAM</div>
+            <div class="letter-example-box">
+              <div class="letter-example-emoji" id="letterEmoji">🐔</div>
+              <div class="letter-example-word" id="letterExampleText">AYAM</div>
+            </div>
+            <div class="btn-row">
+              <button class="big-btn bg-purple" id="btnSpeakWord">🗣️ Sebutkan Kata</button>
+            </div>
+          </div>
+
+          <div class="canvas-card">
+            <h3 class="canvas-title">✏️ Latihan Menulis Huruf</h3>
+            <div class="toggle-group">
+              <button class="toggle-btn active" id="btnCaseUpper">Huruf Besar (A)</button>
+              <button class="toggle-btn" id="btnCaseLower">Huruf Kecil (a)</button>
+            </div>
+            <div class="draw-wrap">
+              <canvas id="letterCanvas"></canvas>
+            </div>
+            <div class="btn-row">
+              <button class="big-btn bg-red" id="btnLetterClear">🗑️ Hapus</button>
+              <button class="big-btn bg-blue" id="btnLetterRepeat">🔄 Ulangi</button>
+              <button class="big-btn bg-green" id="btnLetterCheck">✅ Periksa Tulisan</button>
+            </div>
+            <div class="feedback-box" id="letterFeedback">Ikuti garis putus-putus dengan jarimu ya!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BELAJAR WARNA -->
+    <section id="view-warna" class="view">
+      <div class="panel">
+        <div class="section-header">
+          <h2 class="section-title">🎨 Belajar Warna</h2>
+          <div class="toggle-group" style="margin-bottom:0;">
+            <button class="toggle-btn active" id="btnColorLearnMode">🎨 Mengenal Warna</button>
+            <button class="toggle-btn" id="btnColorQuizMode">🎯 Tebak Warna</button>
+          </div>
+        </div>
+        <div id="colorQuizBanner" style="display:none;background:linear-gradient(135deg,#fff7d6,#f0f9ff);border:3px solid #ffd166;border-radius:20px;padding:14px 16px;margin-bottom:16px;text-align:center;">
+          <div id="colorQuizPrompt" style="font-size:clamp(1.15rem,3vw,1.45rem);font-weight:900;color:#4c1d95;margin-bottom:8px;">Sentuh warna: MERAH!</div>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="big-btn bg-blue" id="btnColorQuizSpeak">🔊 Ulangi Soal</button>
+          </div>
+          <div class="feedback-box" id="colorQuizFeedback" style="margin-top:10px;">Pilih kotak warna sesuai soal di atas ya!</div>
+        </div>
+        <div class="colors-grid" id="colorsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. LATIHAN MEWARNAI -->
+    <section id="view-mewarnai" class="view">
+      <div class="panel">
+        <div class="section-header">
+          <h2 class="section-title">🖍️ Latihan Mewarnai</h2>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="big-btn bg-orange" id="btnColorEraser">🧽 Hapus Warna</button>
+            <button class="big-btn bg-red" id="btnColorReset">🔄 Ulangi Gambar</button>
+          </div>
+        </div>
+
+        <div class="template-list" id="coloringTemplateList"></div>
+
+        <div class="coloring-layout">
+          <div>
+            <div style="font-weight:900;margin-bottom:8px;">Pilih Warna:</div>
+            <div class="palette-grid" id="coloringPalette"></div>
+            <div id="selectedColorLabel" style="margin-top:10px;font-weight:800;text-align:center;padding:8px;border-radius:12px;background:#f1f5f9;">
+              Warna dipilih: Merah
+            </div>
+          </div>
+
+          <div class="svg-stage" id="coloringStage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PERMAINAN EDUKASI -->
+    <section id="view-game" class="view">
+      <div class="panel">
+        <div class="section-header">
+          <h2 class="section-title">🎮 Permainan Edukasi</h2>
+          <div class="star-badge">🏆 Skor Sesi: <span id="gameScore">0</span></div>
+        </div>
+
+        <div class="game-tabs" id="gameTabs">
+          <button class="game-tab active" data-game="tebakAngka">1. Tebak Angka</button>
+          <button class="game-tab" data-game="tebakHuruf">2. Tebak Huruf</button>
+          <button class="game-tab" data-game="tebakWarna">3. Tebak Warna</button>
+          <button class="game-tab" data-game="hitungBenda">4. Hitung Benda</button>
+          <button class="game-tab" data-game="cocokAngka">5. Cocokkan Angka</button>
+          <button class="game-tab" data-game="instruksiWarna">6. Pilih Warna</button>
+        </div>
+
+        <div class="game-box">
+          <div class="game-prompt" id="gamePrompt">Ayo bermain!</div>
+          <div class="btn-row" style="margin-bottom:12px;">
+            <button class="big-btn bg-blue" id="btnGameSpeak">🔊 Ulangi Soal</button>
+          </div>
+          <div class="game-visual" id="gameVisual"></div>
+          <div class="game-options" id="gameOptions"></div>
+          <div class="feedback-box" id="gameFeedback" style="margin-top:16px;">Pilih jawaban yang benar ya!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MENULIS BEBAS -->
+    <section id="view-bebas" class="view">
+      <div class="panel">
+        <div class="section-header">
+          <h2 class="section-title">✏️ Menulis &amp; Menggambar Bebas</h2>
+          <div class="btn-row" style="margin-top:0;">
+            <button class="big-btn bg-red" id="btnFreeClear">🗑️ Hapus</button>
+            <button class="big-btn bg-green" id="btnFreeSave">💾 Simpan Gambar</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div class="palette-grid" id="freePalette" style="flex:1;min-width:240px;"></div>
+          <div class="brush-sizes" id="brushSizes">
+            <button class="size-btn" data-size="4">Kecil</button>
+            <button class="size-btn active" data-size="10">Sedang</button>
+            <button class="size-btn" data-size="18">Besar</button>
+            <button class="size-btn" data-size="28">Jumbo</button>
+          </div>
+        </div>
+
+        <div class="freedraw-wrap">
+          <canvas id="freeCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. PERSISTENT STATE & TOAST / STAR CELEBRATION
+      // =========================================================================
+      const STORAGE_STARS = 'bdb_stars_v1';
+      const STORAGE_SOUND = 'bdb_sound_v1';
+
+      let totalStars = Number(localStorage.getItem(STORAGE_STARS) || 0);
+      let soundOn = localStorage.getItem(STORAGE_SOUND) !== 'false';
+      let musicOn = false;
+
+      const totalStarsEl = document.getElementById('totalStars');
+      const toastEl = document.getElementById('toast');
+      const starFxLayer = document.getElementById('starFxLayer');
+      const mascotTextEl = document.getElementById('mascotText');
+
+      function updateStarDisplay() {
+        totalStarsEl.textContent = totalStars;
+        localStorage.setItem(STORAGE_STARS, String(totalStars));
+      }
+
+      function addStars(amount) {
+        totalStars += amount;
+        updateStarDisplay();
+        spawnStarBurst();
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2300);
+      }
+
+      function setMascot(msg) {
+        mascotTextEl.textContent = msg;
+      }
+
+      function spawnStarBurst() {
+        const cx = window.innerWidth * 0.5;
+        const cy = window.innerHeight * 0.42;
+        const emojis = ['⭐', '🌟', '✨', '🎉'];
+        for (let i = 0; i < 12; i++) {
+          const el = document.createElement('div');
+          el.className = 'fx-star';
+          el.textContent = emojis[i % emojis.length];
+          const angle = (Math.PI * 2 * i) / 12;
+          const dist = 90 + Math.random() * 110;
+          el.style.left = cx + 'px';
+          el.style.top = cy + 'px';
+          el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+          el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+          starFxLayer.appendChild(el);
+          setTimeout(() => el.remove(), 950);
+        }
+      }
+
+      updateStarDisplay();
+
+      // =========================================================================
+      // 2. WEB AUDIO API SFX, BACKGROUND MUSIC & SPEECH SYNTHESIS
+      // =========================================================================
+      let audioCtx = null;
+      let musicTimer = null;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration = 0.14, type = 'sine', gainVal = 0.12, delay = 0) {
+        if (!soundOn) return;
+        try {
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        } catch (err) {
+          // Ignore audio errors on restricted devices
+        }
+      }
+
+      function sfxTap() {
+        playTone(580, 0.09, 'triangle', 0.1);
+      }
+
+      function sfxSuccess() {
+        playTone(523.25, 0.12, 'triangle', 0.14, 0);
+        playTone(659.25, 0.12, 'triangle', 0.14, 0.11);
+        playTone(783.99, 0.22, 'triangle', 0.16, 0.22);
+      }
+
+      function sfxWrong() {
+        playTone(260, 0.16, 'sawtooth', 0.09, 0);
+        playTone(210, 0.2, 'sawtooth', 0.09, 0.15);
+      }
+
+      const melodyNotes = [
+        523.25, 659.25, 783.99, 659.25,
+        587.33, 783.99, 880.00, 783.99,
+        523.25, 659.25, 783.99, 1046.50,
+        880.00, 783.99, 659.25, 587.33
+      ];
+      let melodyIdx = 0;
+
+      function startMusic() {
+        stopMusic();
+        musicOn = true;
+        ensureAudioCtx();
+        musicTimer = setInterval(() => {
+          if (!musicOn) return;
+          const note = melodyNotes[melodyIdx % melodyNotes.length];
+          melodyIdx++;
+          try {
+            const ctx = ensureAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(note, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.032, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.36);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.38);
+          } catch (_) {}
+        }, 420);
+      }
+
+      function stopMusic() {
+        musicOn = false;
+        if (musicTimer) {
+          clearInterval(musicTimer);
+          musicTimer = null;
+        }
+      }
+
+      let speakTimer = null;
+      function speakText(text, onDone) {
+        if (!soundOn || !text) {
+          if (onDone) onDone();
+          return;
+        }
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'id-ID';
+            utter.rate = 0.92;
+            utter.pitch = 1.15;
+            const voices = window.speechSynthesis.getVoices();
+            const idVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('id'));
+            if (idVoice) utter.voice = idVoice;
+            utter.onend = () => {
+              clearTimeout(speakTimer);
+              if (onDone) onDone();
+            };
+            utter.onerror = () => {
+              clearTimeout(speakTimer);
+              if (onDone) onDone();
+            };
+            window.speechSynthesis.speak(utter);
+            // Safety fallback timer in case speechSynthesis hangs silently
+            speakTimer = setTimeout(() => {
+              if (onDone) onDone();
+            }, Math.max(900, text.length * 95));
+            return;
+          }
+        } catch (_) {}
+
+        playTone(620, 0.12, 'sine', 0.1);
+        speakTimer = setTimeout(() => {
+          if (onDone) onDone();
+        }, 650);
+      }
+
+      const btnSound = document.getElementById('btnSound');
+      const btnMusic = document.getElementById('btnMusic');
+
+      function syncAudioButtons() {
+        btnSound.textContent = soundOn ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+        btnSound.classList.toggle('off', !soundOn);
+        btnMusic.textContent = musicOn ? '🎵 Musik: ON' : '🎵 Musik: OFF';
+        btnMusic.classList.toggle('off', !musicOn);
+      }
+
+      btnSound.addEventListener('click', () => {
+        soundOn = !soundOn;
+        localStorage.setItem(STORAGE_SOUND, String(soundOn));
+        syncAudioButtons();
+        if (soundOn) {
+          sfxTap();
+          speakText('Suara aktif');
+          showToast('Suara dinyalakan');
+        } else {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          showToast('Suara dimatikan');
+        }
+      });
+
+      btnMusic.addEventListener('click', () => {
+        if (musicOn) {
+          stopMusic();
+          showToast('Musik latar dimatikan');
+        } else {
+          startMusic();
+          showToast('Musik latar dinyalakan');
+        }
+        syncAudioButtons();
+      });
+
+      syncAudioButtons();
+
+      // =========================================================================
+      // 3. NAVIGATION & MASCOT
+      // =========================================================================
+      const views = {
+        home: document.getElementById('view-home'),
+        angka: document.getElementById('view-angka'),
+        huruf: document.getElementById('view-huruf'),
+        warna: document.getElementById('view-warna'),
+        mewarnai: document.getElementById('view-mewarnai'),
+        game: document.getElementById('view-game'),
+        bebas: document.getElementById('view-bebas')
+      };
+      const btnHome = document.getElementById('btnHome');
+
+      function navigateTo(viewName) {
+        sfxTap();
+        Object.values(views).forEach((v) => v.classList.remove('active'));
+        const target = views[viewName] || views.home;
+        target.classList.add('active');
+        btnHome.style.display = viewName === 'home' ? 'none' : 'inline-flex';
+
+        if (viewName === 'home') {
+          setMascot('Pilih kegiatan seru di bawah ini ya! Kamu hebat!');
+        } else if (viewName === 'angka') {
+          setMascot('Sentuh angka 1 sampai 20, hitung benda, dan tebalkan angkanya!');
+          renderNumberStage();
+        } else if (viewName === 'huruf') {
+          setMascot('Kenali huruf A sampai Z, sebutkan katanya, lalu tebalkan hurufnya!');
+          renderLetterStage();
+        } else if (viewName === 'warna') {
+          setMascot('Sentuh warna untuk mendengar namanya, atau coba Tebak Warna!');
+        } else if (viewName === 'mewarnai') {
+          setMascot('Pilih warna dan ketuk bagian gambar untuk mewarnainya!');
+        } else if (viewName === 'game') {
+          setMascot('Ayo jawab permainan seru dan kumpulkan bintang!');
+          nextGameQuestion();
+        } else if (viewName === 'bebas') {
+          setMascot('Gambar apa saja sesukamu, lalu simpan hasilnya!');
+          resizeFreeCanvas();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.menu-card[data-nav]').forEach((card) => {
+        card.addEventListener('click', () => navigateTo(card.dataset.nav));
+      });
+
+      btnHome.addEventListener('click', () => navigateTo('home'));
+
+      document.getElementById('mascotAvatar').addEventListener('click', () => {
+        sfxSuccess();
+        const greetings = [
+          'Halo teman kecil! Semangat belajarnya ya!',
+          'Wah, kamu pintar sekali! Ayo lanjutkan!',
+          'Aku suka belajar angka, huruf, dan warna bersamamu!'
+        ];
+        const msg = greetings[Math.floor(Math.random() * greetings.length)];
+        setMascot(msg);
+        speakText(msg);
+      });
+
+      // =========================================================================
+      // 4. SHARED TRACING CANVAS HELPER
+      // =========================================================================
+      function createTracingController(canvasId, feedbackId, getGuideChar, getLabelText) {
+        const canvas = document.getElementById(canvasId);
+        const feedback = document.getElementById(feedbackId);
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+        let strokeCount = 0;
+        let totalInkLength = 0;
+        let lastPt = null;
+
+        function drawGuide() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const size = Math.max(220, Math.floor(rect.width || 300));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = size * dpr;
+          canvas.height = size * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          ctx.clearRect(0, 0, size, size);
+
+          // Soft guide lines
+          ctx.save();
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath();
+          ctx.moveTo(0, size / 2);
+          ctx.lineTo(size, size / 2);
+          ctx.moveTo(size / 2, 0);
+          ctx.lineTo(size / 2, size);
+          ctx.stroke();
+
+          // Dashed character guide
+          const ch = getGuideChar();
+          const fontSize = ch.length > 1 ? Math.floor(size * 0.56) : Math.floor(size * 0.66);
+          ctx.font = `900 ${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 3.5;
+          ctx.setLineDash([10, 10]);
+          ctx.strokeText(ch, size / 2, size / 2 + 4);
+          ctx.restore();
+        }
+
+        function clearDrawing(resetMessage = true) {
+          strokeCount = 0;
+          totalInkLength = 0;
+          lastPt = null;
+          drawGuide();
+          if (resetMessage) {
+            feedback.className = 'feedback-box';
+            feedback.textContent = 'Ikuti garis putus-putus dengan jarimu ya!';
+          }
+        }
+
+        function getPoint(e) {
+          const rect = canvas.getBoundingClientRect();
+          const src = e.touches && e.touches[0] ? e.touches[0] : e;
+          return {
+            x: src.clientX - rect.left,
+            y: src.clientY - rect.top
+          };
+        }
+
+        function onDown(e) {
+          e.preventDefault();
+          ensureAudioCtx();
+          const pt = getPoint(e);
+          drawing = true;
+          strokeCount++;
+          lastPt = pt;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          ctx.save();
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.fillStyle = '#ff4d6d';
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function onMove(e) {
+          if (!drawing) return;
+          e.preventDefault();
+          const pt = getPoint(e);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          ctx.save();
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.strokeStyle = '#ff4d6d';
+          ctx.lineWidth = 14;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(lastPt.x, lastPt.y);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+          ctx.restore();
+
+          totalInkLength += Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y);
+          lastPt = pt;
+        }
+
+        function onUp() {
+          drawing = false;
+          lastPt = null;
+        }
+
+        canvas.addEventListener('pointerdown', onDown);
+        canvas.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        canvas.addEventListener('touchstart', onDown, { passive: false });
+        canvas.addEventListener('touchmove', onMove, { passive: false });
+        window.addEventListener('touchend', onUp);
+
+        function checkWriting() {
+          if (totalInkLength < 45 || strokeCount < 1) {
+            sfxWrong();
+            feedback.className = 'feedback-box try';
+            feedback.textContent = 'Ayo tebalkan garis putus-putusnya dulu ya!';
+            speakText('Ayo tebalkan garis putus-putusnya dulu ya');
+            return;
+          }
+          sfxSuccess();
+          addStars(1);
+          feedback.className = 'feedback-box good';
+          feedback.textContent = `Hebat! Tulisan ${getLabelText()} kamu bagus sekali! (+1 ⭐)`;
+          setMascot(`Bagus sekali! Kamu sudah berlatih menulis ${getLabelText()}!`);
+          speakText(`Hebat! Tulisan ${getLabelText()} kamu bagus sekali`);
+        }
+
+        window.addEventListener('resize', () => {
+          if (canvas.offsetParent !== null) {
+            drawGuide();
+          }
+        });
+
+        return { drawGuide, clearDrawing, checkWriting };
+      }
+
+      // =========================================================================
+      // 5. MODULE 1: BELAJAR ANGKA (1–20)
+      // =========================================================================
+      const NUMBER_WORDS = [
+        '', 'SATU', 'DUA', 'TIGA', 'EMPAT', 'LIMA',
+        'ENAM', 'TUJUH', 'DELAPAN', 'SEMBILAN', 'SEPULUH',
+        'SEBELAS', 'DUA BELAS', 'TIGA BELAS', 'EMPAT BELAS', 'LIMA BELAS',
+        'ENAM BELAS', 'TUJUH BELAS', 'DELAPAN BELAS', 'SEMBILAN BELAS', 'DUA PULUH'
+      ];
+      const COUNT_EMOJIS = ['🍎', '🐻', '🌟', '🧁', '🐠', '🎈', '🍓', '🐶'];
+      const CHIP_COLORS = ['#ff5d8f', '#4ea8de', '#52b788', '#ff9f1c', '#9b5de5', '#2ec4b6'];
+
+      let selectedNumber = 1;
+      const numberGridEl = document.getElementById('numberGrid');
+      const numGiantEl = document.getElementById('numGiant');
+      const numWordEl = document.getElementById('numWord');
+      const numObjectsEl = document.getElementById('numObjects');
+
+      const numTracer = createTracingController(
+        'numCanvas',
+        'numFeedback',
+        () => String(selectedNumber),
+        () => `angka ${selectedNumber}`
+      );
+
+      for (let n = 1; n <= 20; n++) {
+        const btn = document.createElement('button');
+        btn.className = 'chip-btn' + (n === 1 ? ' selected' : '');
+        btn.textContent = String(n);
+        btn.style.background = CHIP_COLORS[(n - 1) % CHIP_COLORS.length];
+        btn.addEventListener('click', () => {
+          selectedNumber = n;
+          document.querySelectorAll('#numberGrid .chip-btn').forEach((c, idx) => {
+            c.classList.toggle('selected', idx + 1 === n);
+          });
+          renderNumberStage();
+          numTracer.clearDrawing(true);
+          sfxTap();
+          speakText(`${n}, ${NUMBER_WORDS[n]}`);
+        });
+        numberGridEl.appendChild(btn);
+      }
+
+      function renderNumberStage() {
+        const word = NUMBER_WORDS[selectedNumber];
+        numGiantEl.textContent = String(selectedNumber);
+        numWordEl.textContent = `${selectedNumber} = ${word}`;
+
+        numObjectsEl.innerHTML = '';
+        const emoji = COUNT_EMOJIS[(selectedNumber - 1) % COUNT_EMOJIS.length];
+        for (let i = 1; i <= selectedNumber; i++) {
+          const item = document.createElement('span');
+          item.className = 'count-item';
+          item.textContent = emoji;
+          item.title = `Hitung ${i}`;
+          item.addEventListener('click', () => {
+            sfxTap();
+            speakText(`${i}, ${NUMBER_WORDS[i]}`);
+            showToast(`${i} (${NUMBER_WORDS[i]})`);
+          });
+          numObjectsEl.appendChild(item);
+        }
+        numTracer.drawGuide();
+      }
+
+      numGiantEl.addEventListener('click', () => {
+        sfxTap();
+        speakText(`${selectedNumber}, ${NUMBER_WORDS[selectedNumber]}`);
+      });
+
+      document.getElementById('btnSpeakNumber').addEventListener('click', () => {
+        speakText(`${selectedNumber}, ${NUMBER_WORDS[selectedNumber]}`);
+      });
+
+      document.getElementById('btnCountAloud').addEventListener('click', () => {
+        let current = 1;
+        const items = numObjectsEl.querySelectorAll('.count-item');
+        function step() {
+          items.forEach((el, idx) => {
+            el.style.transform = idx + 1 === current ? 'scale(1.3)' : 'scale(1)';
+          });
+          if (current > selectedNumber) {
+            setTimeout(() => {
+              items.forEach((el) => (el.style.transform = 'scale(1)'));
+            }, 300);
+            return;
+          }
+          const nNow = current;
+          current++;
+          speakText(`${nNow}, ${NUMBER_WORDS[nNow]}`, () => {
+            setTimeout(step, 180);
+          });
+        }
+        step();
+      });
+
+      document.getElementById('btnNumClear').addEventListener('click', () => {
+        sfxTap();
+        numTracer.clearDrawing(true);
+      });
+      document.getElementById('btnNumRepeat').addEventListener('click', () => {
+        sfxTap();
+        numTracer.clearDrawing(true);
+      });
+      document.getElementById('btnNumCheck').addEventListener('click', () => {
+        numTracer.checkWriting();
+      });
+
+      // =========================================================================
+      // 6. MODULE 2: BELAJAR HURUF (A–Z)
+      // =========================================================================
+      const ALPHABET_DATA = [
+        { ch: 'A', word: 'AYAM', emoji: '🐔' },
+        { ch: 'B', word: 'BOLA', emoji: '⚽' },
+        { ch: 'C', word: 'CERI', emoji: '🍒' },
+        { ch: 'D', word: 'DONAT', emoji: '🍩' },
+        { ch: 'E', word: 'ELANG', emoji: '🦅' },
+        { ch: 'F', word: 'FOTO', emoji: '🖼️' },
+        { ch: 'G', word: 'GAJAH', emoji: '🐘' },
+        { ch: 'H', word: 'HATI', emoji: '❤️' },
+        { ch: 'I', word: 'IKAN', emoji: '🐟' },
+        { ch: 'J', word: 'JERUK', emoji: '🍊' },
+        { ch: 'K', word: 'KUCING', emoji: '🐱' },
+        { ch: 'L', word: 'LEBAH', emoji: '🐝' },
+        { ch: 'M', word: 'MOBIL', emoji: '🚗' },
+        { ch: 'N', word: 'NANAS', emoji: '🍍' },
+        { ch: 'O', word: 'OBOR', emoji: '🔥' },
+        { ch: 'P', word: 'PISANG', emoji: '🍌' },
+        { ch: 'Q', word: 'QURAN', emoji: '📖' },
+        { ch: 'R', word: 'ROKET', emoji: '🚀' },
+        { ch: 'S', word: 'SAPI', emoji: '🐄' },
+        { ch: 'T', word: 'TOPI', emoji: '🧢' },
+        { ch: 'U', word: 'ULAR', emoji: '🐍' },
+        { ch: 'V', word: 'VAS', emoji: '🏺' },
+        { ch: 'W', word: 'WORTEL', emoji: '🥕' },
+        { ch: 'X', word: 'XILOFON', emoji: '🎼' },
+        { ch: 'Y', word: 'YOYO', emoji: '🪀' },
+        { ch: 'Z', word: 'ZEBRA', emoji: '🦓' }
+      ];
+
+      let selectedLetterIdx = 0;
+      let tracingCase = 'upper'; // 'upper' | 'lower'
+
+      const letterGridEl = document.getElementById('letterGrid');
+      const letterGiantEl = document.getElementById('letterGiant');
+      const letterWordEl = document.getElementById('letterWord');
+      const letterEmojiEl = document.getElementById('letterEmoji');
+      const letterExampleTextEl = document.getElementById('letterExampleText');
+      const btnCaseUpper = document.getElementById('btnCaseUpper');
+      const btnCaseLower = document.getElementById('btnCaseLower');
+
+      const letterTracer = createTracingController(
+        'letterCanvas',
+        'letterFeedback',
+        () => {
+          const item = ALPHABET_DATA[selectedLetterIdx];
+          return tracingCase === 'upper' ? item.ch : item.ch.toLowerCase();
+        },
+        () => {
+          const item = ALPHABET_DATA[selectedLetterIdx];
+          const form = tracingCase === 'upper' ? 'besar' : 'kecil';
+          return `huruf ${form} ${item.ch}`;
+        }
+      );
+
+      ALPHABET_DATA.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'chip-btn' + (idx === 0 ? ' selected' : '');
+        btn.textContent = item.ch;
+        btn.style.background = CHIP_COLORS[idx % CHIP_COLORS.length];
+        btn.addEventListener('click', () => {
+          selectedLetterIdx = idx;
+          document.querySelectorAll('#letterGrid .chip-btn').forEach((c, i) => {
+            c.classList.toggle('selected', i === idx);
+          });
+          renderLetterStage();
+          letterTracer.clearDrawing(true);
+          sfxTap();
+          speakText(`Huruf ${item.ch}, untuk ${item.word}`);
+        });
+        letterGridEl.appendChild(btn);
+      });
+
+      function renderLetterStage() {
+        const item = ALPHABET_DATA[selectedLetterIdx];
+        letterGiantEl.textContent = `${item.ch}${item.ch.toLowerCase()}`;
+        letterWordEl.textContent = `${item.ch} = ${item.word}`;
+        letterEmojiEl.textContent = item.emoji;
+        letterExampleTextEl.textContent = item.word;
+        letterTracer.drawGuide();
+      }
+
+      btnCaseUpper.addEventListener('click', () => {
+        tracingCase = 'upper';
+        btnCaseUpper.classList.add('active');
+        btnCaseLower.classList.remove('active');
+        letterTracer.clearDrawing(true);
+        sfxTap();
+      });
+
+      btnCaseLower.addEventListener('click', () => {
+        tracingCase = 'lower';
+        btnCaseLower.classList.add('active');
+        btnCaseUpper.classList.remove('active');
+        letterTracer.clearDrawing(true);
+        sfxTap();
+      });
+
+      letterGiantEl.addEventListener('click', () => {
+        const item = ALPHABET_DATA[selectedLetterIdx];
+        sfxTap();
+        speakText(`Huruf ${item.ch}`);
+      });
+
+      document.getElementById('btnSpeakLetter').addEventListener('click', () => {
+        const item = ALPHABET_DATA[selectedLetterIdx];
+        speakText(`Huruf ${item.ch}`);
+      });
+
+      document.getElementById('btnSpeakWord').addEventListener('click', () => {
+        const item = ALPHABET_DATA[selectedLetterIdx];
+        speakText(`${item.ch} untuk ${item.word}`);
+      });
+
+      document.getElementById('btnLetterClear').addEventListener('click', () => {
+        sfxTap();
+        letterTracer.clearDrawing(true);
+      });
+      document.getElementById('btnLetterRepeat').addEventListener('click', () => {
+        sfxTap();
+        letterTracer.clearDrawing(true);
+      });
+      document.getElementById('btnLetterCheck').addEventListener('click', () => {
+        letterTracer.checkWriting();
+      });
+
+      // =========================================================================
+      // 7. MODULE 3: BELAJAR WARNA (12 COLORS + QUIZ MODE)
+      // =========================================================================
+      const COLORS_DATA = [
+        { name: 'Merah', hex: '#ff4d6d', examples: '🍓 Stroberi, Apel' },
+        { name: 'Biru', hex: '#3a86ff', examples: '🐳 Paus, Langit' },
+        { name: 'Kuning', hex: '#ffd166', examples: '🍌 Pisang, Matahari' },
+        { name: 'Hijau', hex: '#2ec4b6', examples: '🐸 Katak, Daun' },
+        { name: 'Oranye', hex: '#ff9f1c', examples: '🍊 Jeruk, Wortel' },
+        { name: 'Ungu', hex: '#9b5de5', examples: '🍇 Anggur, Terong' },
+        { name: 'Merah Muda', hex: '#ff85a1', examples: '🌸 Bunga, Flamingo' },
+        { name: 'Cokelat', hex: '#8d5b4c', examples: '🐻 Beruang, Cokelat' },
+        { name: 'Hitam', hex: '#2b2d42', examples: '🐈‍⬛ Kucing Hitam, Ban' },
+        { name: 'Putih', hex: '#f8fafc', examples: '☁️ Awan, Domba' },
+        { name: 'Abu-abu', hex: '#8d99ae', examples: '🐘 Gajah, Batu' },
+        { name: 'Biru Muda', hex: '#72efdd', examples: '💎 Permata, Air' }
+      ];
+
+      let colorQuizMode = false;
+      let targetColorItem = null;
+
+      const colorsGridEl = document.getElementById('colorsGrid');
+      const colorQuizBanner = document.getElementById('colorQuizBanner');
+      const colorQuizPrompt = document.getElementById('colorQuizPrompt');
+      const colorQuizFeedback = document.getElementById('colorQuizFeedback');
+
+      function pickNextColorQuiz() {
+        targetColorItem = COLORS_DATA[Math.floor(Math.random() * COLORS_DATA.length)];
+        colorQuizPrompt.textContent = `Sentuh warna: ${targetColorItem.name.toUpperCase()}!`;
+        colorQuizFeedback.className = 'feedback-box';
+        colorQuizFeedback.textContent = 'Pilih kotak warna sesuai soal di atas ya!';
+        speakText(`Sentuh warna ${targetColorItem.name}`);
+      }
+
+      COLORS_DATA.forEach((col) => {
+        const card = document.createElement('div');
+        card.className = 'color-card';
+        card.innerHTML = `
+          <div class="color-swatch" style="background:${col.hex};"></div>
+          <div class="color-name">${col.name}</div>
+          <div class="color-examples">${col.examples}</div>
+        `;
+        card.addEventListener('click', () => {
+          if (!colorQuizMode) {
+            sfxTap();
+            speakText(`Warna ${col.name}`);
+            showToast(`Warna ${col.name}`);
+            setMascot(`Ini warna ${col.name}! Contohnya: ${col.examples}.`);
+          } else {
+            if (!targetColorItem) pickNextColorQuiz();
+            if (col.name === targetColorItem.name) {
+              sfxSuccess();
+              addStars(1);
+              colorQuizFeedback.className = 'feedback-box good';
+              colorQuizFeedback.textContent = `Benar! Itu warna ${col.name}! (+1 ⭐)`;
+              speakText(`Benar! Itu warna ${col.name}`);
+              setTimeout(pickNextColorQuiz, 1100);
+            } else {
+              sfxWrong();
+              colorQuizFeedback.className = 'feedback-box try';
+              colorQuizFeedback.textContent = `Itu warna ${col.name}. Ayo cari warna ${targetColorItem.name}!`;
+              speakText(`Ayo cari warna ${targetColorItem.name}`);
+            }
+          }
+        });
+        colorsGridEl.appendChild(card);
+      });
+
+      document.getElementById('btnColorLearnMode').addEventListener('click', () => {
+        colorQuizMode = false;
+        document.getElementById('btnColorLearnMode').classList.add('active');
+        document.getElementById('btnColorQuizMode').classList.remove('active');
+        colorQuizBanner.style.display = 'none';
+        sfxTap();
+      });
+
+      document.getElementById('btnColorQuizMode').addEventListener('click', () => {
+        colorQuizMode = true;
+        document.getElementById('btnColorQuizMode').classList.add('active');
+        document.getElementById('btnColorLearnMode').classList.remove('active');
+        colorQuizBanner.style.display = 'block';
+        sfxTap();
+        pickNextColorQuiz();
+      });
+
+      document.getElementById('btnColorQuizSpeak').addEventListener('click', () => {
+        if (targetColorItem) speakText(`Sentuh warna ${targetColorItem.name}`);
+      });
+
+      // =========================================================================
+      // 8. MODULE 4: LATIHAN MEWARNAI (SVG TEMPLATES)
+      // =========================================================================
+      const PALETTE = [
+        { name: 'Merah', hex: '#ff4d6d' },
+        { name: 'Oranye', hex: '#ff9f1c' },
+        { name: 'Kuning', hex: '#ffd166' },
+        { name: 'Hijau', hex: '#52b788' },
+        { name: 'Biru Muda', hex: '#4ea8de' },
+        { name: 'Biru', hex: '#3a86ff' },
+        { name: 'Ungu', hex: '#9b5de5' },
+        { name: 'Merah Muda', hex: '#ff85a1' },
+        { name: 'Cokelat', hex: '#8d5b4c' },
+        { name: 'Hitam', hex: '#2b2d42' }
+      ];
+
+      let activePaintColor = PALETTE[0].hex;
+      let activePaintName = PALETTE[0].name;
+      let eraserMode = false;
+      let activeTemplateKey = 'ayam';
+
+      const COLORING_TEMPLATES = {
+        ayam: {
+          label: '🐔 Ayam',
+          svg: `
+            <svg viewBox="0 0 320 280" stroke="#2c3e50" stroke-width="4" stroke-linejoin="round">
+              <path class="paintable" data-part="jambul" fill="#ffffff" d="M140 60 Q145 25 168 35 Q182 22 192 48 Q208 42 204 65 Z"/>
+              <ellipse class="paintable" data-part="badan" fill="#ffffff" cx="165" cy="155" rx="76" ry="62"/>
+              <circle class="paintable" data-part="kepala" fill="#ffffff" cx="175" cy="88" r="36"/>
+              <path class="paintable" data-part="paruh" fill="#ffffff" d="M210 85 L238 94 L210 103 Z"/>
+              <path class="paintable" data-part="gelambir" fill="#ffffff" d="M206 105 Q214 124 198 122 Q194 112 206 105 Z"/>
+              <ellipse class="paintable" data-part="sayap" fill="#ffffff" cx="160" cy="154" rx="34" ry="24"/>
+              <path class="paintable" data-part="ekor" fill="#ffffff" d="M92 135 Q55 110 68 145 Q50 158 76 172 Q62 188 96 178 Z"/>
+              <line x1="142" y1="212" x2="142" y2="248" stroke-width="5"/>
+              <line x1="184" y1="212" x2="184" y2="248" stroke-width="5"/>
+              <path fill="none" stroke-width="5" d="M126 248 L156 248 M168 248 L198 248"/>
+              <circle cx="188" cy="82" r="5" fill="#2c3e50" stroke="none"/>
+            </svg>`
+        },
+        ikan: {
+          label: '🐟 Ikan',
+          svg: `
+            <svg viewBox="0 0 320 280" stroke="#2c3e50" stroke-width="4" stroke-linejoin="round">
+              <path class="paintable" data-part="ekor" fill="#ffffff" d="M85 140 L32 95 L44 140 L32 185 Z"/>
+              <path class="paintable" data-part="sirip-atas" fill="#ffffff" d="M135 88 Q165 45 195 92 Z"/>
+              <path class="paintable" data-part="sirip-bawah" fill="#ffffff" d="M142 192 Q165 232 188 190 Z"/>
+              <ellipse class="paintable" data-part="badan" fill="#ffffff" cx="165" cy="140" rx="84" ry="54"/>
+              <path class="paintable" data-part="sirip-samping" fill="#ffffff" d="M155 142 Q182 135 176 158 Q156 158 155 142 Z"/>
+              <circle cx="218" cy="128" r="6" fill="#2c3e50" stroke="none"/>
+              <path fill="none" stroke-width="4" d="M236 150 Q226 158 236 164"/>
+              <circle class="paintable" data-part="gelembung1" fill="#ffffff" cx="268" cy="105" r="10"/>
+              <circle class="paintable" data-part="gelembung2" fill="#ffffff" cx="284" cy="76" r="14"/>
+            </svg>`
+        },
+        rumah: {
+          label: '🏠 Rumah',
+          svg: `
+            <svg viewBox="0 0 320 280" stroke="#2c3e50" stroke-width="4" stroke-linejoin="round">
+              <rect class="paintable" data-part="cerobong" fill="#ffffff" x="218" y="42" width="24" height="44"/>
+              <rect class="paintable" data-part="dinding" fill="#ffffff" x="78" y="128" width="164" height="112"/>
+              <polygon class="paintable" data-part="atap" fill="#ffffff" points="58,132 160,54 262,132"/>
+              <rect class="paintable" data-part="pintu" fill="#ffffff" x="140" y="168" width="40" height="72"/>
+              <rect class="paintable" data-part="jendela1" fill="#ffffff" x="96" y="152" width="30" height="30"/>
+              <rect class="paintable" data-part="jendela2" fill="#ffffff" x="194" y="152" width="30" height="30"/>
+              <circle class="paintable" data-part="matahari" fill="#ffffff" cx="52" cy="52" r="24"/>
+            </svg>`
+        },
+        mobil: {
+          label: '🚗 Mobil',
+          svg: `
+            <svg viewBox="0 0 320 280" stroke="#2c3e50" stroke-width="4" stroke-linejoin="round">
+              <path class="paintable" data-part="kabin" fill="#ffffff" d="M88 145 L115 92 L205 92 L234 145 Z"/>
+              <rect class="paintable" data-part="kaca1" fill="#ffffff" x="120" y="102" width="38" height="36" rx="4"/>
+              <rect class="paintable" data-part="kaca2" fill="#ffffff" x="166" y="102" width="38" height="36" rx="4"/>
+              <rect class="paintable" data-part="bodi" fill="#ffffff" x="48" y="145" width="224" height="54" rx="16"/>
+              <circle class="paintable" data-part="roda1" fill="#ffffff" cx="98" cy="202" r="28"/>
+              <circle class="paintable" data-part="roda2" fill="#ffffff" cx="222" cy="202" r="28"/>
+              <circle cx="98" cy="202" r="10" fill="#cbd5e1"/>
+              <circle cx="222" cy="202" r="10" fill="#cbd5e1"/>
+            </svg>`
+        }
+      };
+
+      const templateListEl = document.getElementById('coloringTemplateList');
+      const paletteEl = document.getElementById('coloringPalette');
+      const stageEl = document.getElementById('coloringStage');
+      const selectedColorLabel = document.getElementById('selectedColorLabel');
+
+      function updateColorLabel() {
+        if (eraserMode) {
+          selectedColorLabel.textContent = 'Mode dipilih: Hapus Warna 🧽';
+        } else {
+          selectedColorLabel.textContent = `Warna dipilih: ${activePaintName}`;
+        }
+      }
+
+      PALETTE.forEach((p, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'swatch-dot' + (idx === 0 ? ' active' : '');
+        dot.style.background = p.hex;
+        dot.title = p.name;
+        dot.addEventListener('click', () => {
+          eraserMode = false;
+          activePaintColor = p.hex;
+          activePaintName = p.name;
+          document.querySelectorAll('#coloringPalette .swatch-dot').forEach((d) => d.classList.remove('active'));
+          dot.classList.add('active');
+          updateColorLabel();
+          sfxTap();
+          speakText(p.name);
+        });
+        paletteEl.appendChild(dot);
+      });
+
+      Object.entries(COLORING_TEMPLATES).forEach(([key, tpl], i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tpl-btn' + (i === 0 ? ' active' : '');
+        btn.textContent = tpl.label;
+        btn.addEventListener('click', () => {
+          activeTemplateKey = key;
+          document.querySelectorAll('.tpl-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderColoringSvg();
+          sfxTap();
+        });
+        templateListEl.appendChild(btn);
+      });
+
+      function renderColoringSvg() {
+        stageEl.innerHTML = COLORING_TEMPLATES[activeTemplateKey].svg;
+        stageEl.querySelectorAll('.paintable').forEach((part) => {
+          part.addEventListener('click', () => {
+            sfxTap();
+            part.setAttribute('fill', eraserMode ? '#ffffff' : activePaintColor);
+          });
+        });
+      }
+
+      document.getElementById('btnColorEraser').addEventListener('click', () => {
+        eraserMode = true;
+        document.querySelectorAll('#coloringPalette .swatch-dot').forEach((d) => d.classList.remove('active'));
+        updateColorLabel();
+        sfxTap();
+        showToast('Penghapus warna aktif');
+      });
+
+      document.getElementById('btnColorReset').addEventListener('click', () => {
+        sfxTap();
+        renderColoringSvg();
+        showToast('Gambar diulang');
+      });
+
+      renderColoringSvg();
+      updateColorLabel();
+
+      // =========================================================================
+      // 9. MODULE 5: PERMAINAN EDUKASI (6 MODES)
+      // =========================================================================
+      let currentGameMode = 'tebakAngka';
+      let gameScore = 0;
+      let currentAnswer = null;
+      let currentSpokenPrompt = '';
+      let lockedAnswer = false;
+
+      const gamePromptEl = document.getElementById('gamePrompt');
+      const gameVisualEl = document.getElementById('gameVisual');
+      const gameOptionsEl = document.getElementById('gameOptions');
+      const gameFeedbackEl = document.getElementById('gameFeedback');
+      const gameScoreEl = document.getElementById('gameScore');
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function nextGameQuestion() {
+        lockedAnswer = false;
+        gameFeedbackEl.className = 'feedback-box';
+        gameFeedbackEl.textContent = 'Pilih jawaban yang benar ya!';
+        gameVisualEl.innerHTML = '';
+        gameOptionsEl.innerHTML = '';
+
+        if (currentGameMode === 'tebakAngka') {
+          const target = Math.floor(Math.random() * 15) + 1;
+          currentAnswer = target;
+          currentSpokenPrompt = `Mana angka ${target}, ${NUMBER_WORDS[target]}?`;
+          gamePromptEl.textContent = `Mana angka ${target} (${NUMBER_WORDS[target]})?`;
+          gameVisualEl.textContent = '🔊';
+
+          const pool = new Set([target]);
+          while (pool.size < 4) {
+            pool.add(Math.floor(Math.random() * 20) + 1);
+          }
+          shuffle([...pool]).forEach((num) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = String(num);
+            btn.addEventListener('click', () => handleAnswer(btn, num === target, `Angka ${target}`));
+            gameOptionsEl.appendChild(btn);
+          });
+        } else if (currentGameMode === 'tebakHuruf') {
+          const targetObj = ALPHABET_DATA[Math.floor(Math.random() * ALPHABET_DATA.length)];
+          currentAnswer = targetObj.ch;
+          currentSpokenPrompt = `Mana huruf ${targetObj.ch}?`;
+          gamePromptEl.textContent = `Mana huruf ${targetObj.ch}?`;
+          gameVisualEl.textContent = '🔤';
+
+          const pool = new Set([targetObj.ch]);
+          while (pool.size < 4) {
+            pool.add(ALPHABET_DATA[Math.floor(Math.random() * ALPHABET_DATA.length)].ch);
+          }
+          shuffle([...pool]).forEach((ch) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = ch;
+            btn.addEventListener('click', () => handleAnswer(btn, ch === targetObj.ch, `Huruf ${targetObj.ch}`));
+            gameOptionsEl.appendChild(btn);
+          });
+        } else if (currentGameMode === 'tebakWarna') {
+          const targetCol = COLORS_DATA[Math.floor(Math.random() * 8)];
+          currentAnswer = targetCol.name;
+          currentSpokenPrompt = `Mana warna ${targetCol.name}?`;
+          gamePromptEl.textContent = `Mana warna ${targetCol.name}?`;
+          gameVisualEl.textContent = '🎨';
+
+          const pool = [targetCol];
+          shuffle(COLORS_DATA.slice(0, 8).filter((c) => c.name !== targetCol.name))
+            .slice(0, 3)
+            .forEach((c) => pool.push(c));
+
+          shuffle(pool).forEach((col) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.style.background = col.hex;
+            btn.style.color = col.name === 'Kuning' || col.name === 'Putih' || col.name === 'Biru Muda' ? '#2c3e50' : '#ffffff';
+            btn.textContent = col.name;
+            btn.addEventListener('click', () => handleAnswer(btn, col.name === targetCol.name, `Warna ${targetCol.name}`));
+            gameOptionsEl.appendChild(btn);
+          });
+        } else if (currentGameMode === 'hitungBenda') {
+          const count = Math.floor(Math.random() * 8) + 1;
+          const emoji = COUNT_EMOJIS[Math.floor(Math.random() * COUNT_EMOJIS.length)];
+          currentAnswer = count;
+          currentSpokenPrompt = 'Ada berapa banyak gambar di atas?';
+          gamePromptEl.textContent = 'Ada berapa banyak gambar di atas?';
+          for (let i = 0; i < count; i++) {
+            const span = document.createElement('span');
+            span.textContent = emoji;
+            gameVisualEl.appendChild(span);
+          }
+
+          const pool = new Set([count]);
+          while (pool.size < 4) {
+            pool.add(Math.floor(Math.random() * 10) + 1);
+          }
+          shuffle([...pool]).forEach((num) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = String(num);
+            btn.addEventListener('click', () => handleAnswer(btn, num === count, `${count} (${NUMBER_WORDS[count]})`));
+            gameOptionsEl.appendChild(btn);
+          });
+        } else if (currentGameMode === 'cocokAngka') {
+          const target = Math.floor(Math.random() * 6) + 1;
+          const emoji = '⭐';
+          currentAnswer = target;
+          currentSpokenPrompt = `Cocokkan dengan angka ${target}, ${NUMBER_WORDS[target]}`;
+          gamePromptEl.textContent = `Cocokkan dengan angka ${target}`;
+          gameVisualEl.textContent = `${target} = ${NUMBER_WORDS[target]}`;
+
+          const pool = new Set([target]);
+          while (pool.size < 4) {
+            pool.add(Math.floor(Math.random() * 8) + 1);
+          }
+          shuffle([...pool]).forEach((num) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<span style="font-size:1.35rem;">${emoji.repeat(num)}</span><span style="font-size:1rem;">(${num})</span>`;
+            btn.addEventListener('click', () => handleAnswer(btn, num === target, `${target} bintang`));
+            gameOptionsEl.appendChild(btn);
+          });
+        } else if (currentGameMode === 'instruksiWarna') {
+          const targetCol = COLORS_DATA[Math.floor(Math.random() * 8)];
+          currentAnswer = targetCol.name;
+          currentSpokenPrompt = `Pilih kotak berwarna ${targetCol.name}!`;
+          gamePromptEl.textContent = `Pilih kotak berwarna ${targetCol.name}!`;
+          gameVisualEl.textContent = targetCol.examples;
+
+          const pool = [targetCol];
+          shuffle(COLORS_DATA.slice(0, 8).filter((c) => c.name !== targetCol.name))
+            .slice(0, 3)
+            .forEach((c) => pool.push(c));
+
+          shuffle(pool).forEach((col) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.style.background = col.hex;
+            btn.textContent = '✨';
+            btn.setAttribute('aria-label', col.name);
+            btn.addEventListener('click', () => handleAnswer(btn, col.name === targetCol.name, `Warna ${targetCol.name}`));
+            gameOptionsEl.appendChild(btn);
+          });
+        }
+
+        speakText(currentSpokenPrompt);
+      }
+
+      function handleAnswer(btn, isCorrect, labelText) {
+        if (lockedAnswer) return;
+        if (isCorrect) {
+          lockedAnswer = true;
+          btn.classList.add('correct');
+          gameScore += 10;
+          gameScoreEl.textContent = String(gameScore);
+          addStars(1);
+          sfxSuccess();
+          gameFeedbackEl.className = 'feedback-box good';
+          gameFeedbackEl.textContent = `Hebat! Jawabannya ${labelText}! (+10 poin, +1 ⭐)`;
+          setMascot(`Yey! Kamu benar! ${labelText} tepat sekali!`);
+          speakText(`Hebat! Jawabannya ${labelText}`, () => {
+            setTimeout(nextGameQuestion, 650);
+          });
+        } else {
+          btn.classList.add('wrong');
+          sfxWrong();
+          gameFeedbackEl.className = 'feedback-box try';
+          gameFeedbackEl.textContent = 'Belum tepat, ayo coba lagi ya!';
+          speakText('Ayo coba lagi ya');
+        }
+      }
+
+      document.querySelectorAll('#gameTabs .game-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentGameMode = tab.dataset.game;
+          document.querySelectorAll('#gameTabs .game-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          sfxTap();
+          nextGameQuestion();
+        });
+      });
+
+      document.getElementById('btnGameSpeak').addEventListener('click', () => {
+        speakText(currentSpokenPrompt);
+      });
+
+      // =========================================================================
+      // 10. MODULE 6: MENULIS & MENGGAMBAR BEBAS
+      // =========================================================================
+      const freeCanvas = document.getElementById('freeCanvas');
+      const freeCtx = freeCanvas.getContext('2d');
+      const freePaletteEl = document.getElementById('freePalette');
+      let freeColor = PALETTE[0].hex;
+      let freeSize = 10;
+      let freeDrawing = false;
+      let freeLastPt = null;
+
+      function paintWhiteBackground() {
+        const rect = freeCanvas.parentElement.getBoundingClientRect();
+        const w = Math.max(240, Math.floor(rect.width || 600));
+        const h = Math.max(240, Math.floor(rect.height || 390));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        freeCanvas.width = w * dpr;
+        freeCanvas.height = h * dpr;
+        freeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        freeCtx.fillStyle = '#ffffff';
+        freeCtx.fillRect(0, 0, w, h);
+      }
+
+      function resizeFreeCanvas() {
+        // Preserve existing drawing when resizing
+        const temp = document.createElement('canvas');
+        temp.width = freeCanvas.width;
+        temp.height = freeCanvas.height;
+        if (temp.width > 0 && temp.height > 0) {
+          temp.getContext('2d').drawImage(freeCanvas, 0, 0);
+        }
+        paintWhiteBackground();
+        if (temp.width > 0 && temp.height > 0) {
+          freeCtx.save();
+          freeCtx.setTransform(1, 0, 0, 1, 0, 0);
+          freeCtx.drawImage(temp, 0, 0, freeCanvas.width, freeCanvas.height);
+          freeCtx.restore();
+        }
+      }
+
+      PALETTE.forEach((p, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'swatch-dot' + (idx === 0 ? ' active' : '');
+        dot.style.background = p.hex;
+        dot.title = p.name;
+        dot.addEventListener('click', () => {
+          freeColor = p.hex;
+          document.querySelectorAll('#freePalette .swatch-dot').forEach((d) => d.classList.remove('active'));
+          dot.classList.add('active');
+          sfxTap();
+        });
+        freePaletteEl.appendChild(dot);
+      });
+
+      document.querySelectorAll('#brushSizes .size-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          freeSize = Number(btn.dataset.size);
+          document.querySelectorAll('#brushSizes .size-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          sfxTap();
+        });
+      });
+
+      function getFreePt(e) {
+        const rect = freeCanvas.getBoundingClientRect();
+        const src = e.touches && e.touches[0] ? e.touches[0] : e;
+        return {
+          x: src.clientX - rect.left,
+          y: src.clientY - rect.top
+        };
+      }
+
+      function freeDown(e) {
+        e.preventDefault();
+        ensureAudioCtx();
+        freeDrawing = true;
+        freeLastPt = getFreePt(e);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        freeCtx.save();
+        freeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        freeCtx.fillStyle = freeColor;
+        freeCtx.beginPath();
+        freeCtx.arc(freeLastPt.x, freeLastPt.y, freeSize / 2, 0, Math.PI * 2);
+        freeCtx.fill();
+        freeCtx.restore();
+      }
+
+      function freeMove(e) {
+        if (!freeDrawing) return;
+        e.preventDefault();
+        const pt = getFreePt(e);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        freeCtx.save();
+        freeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        freeCtx.strokeStyle = freeColor;
+        freeCtx.lineWidth = freeSize;
+        freeCtx.lineCap = 'round';
+        freeCtx.lineJoin = 'round';
+        freeCtx.beginPath();
+        freeCtx.moveTo(freeLastPt.x, freeLastPt.y);
+        freeCtx.lineTo(pt.x, pt.y);
+        freeCtx.stroke();
+        freeCtx.restore();
+        freeLastPt = pt;
+      }
+
+      function freeUp() {
+        freeDrawing = false;
+        freeLastPt = null;
+      }
+
+      freeCanvas.addEventListener('pointerdown', freeDown);
+      freeCanvas.addEventListener('pointermove', freeMove);
+      window.addEventListener('pointerup', freeUp);
+      freeCanvas.addEventListener('touchstart', freeDown, { passive: false });
+      freeCanvas.addEventListener('touchmove', freeMove, { passive: false });
+      window.addEventListener('touchend', freeUp);
+
+      document.getElementById('btnFreeClear').addEventListener('click', () => {
+        sfxTap();
+        paintWhiteBackground();
+        showToast('Kanvas dibersihkan');
+      });
+
+      document.getElementById('btnFreeSave').addEventListener('click', () => {
+        try {
+          const link = document.createElement('a');
+          link.download = 'gambar-belajar-dan-bermain.png';
+          link.href = freeCanvas.toDataURL('image/png');
+          link.click();
+          sfxSuccess();
+          addStars(1);
+          showToast('Gambar berhasil disimpan! (+1 ⭐)');
+        } catch (_) {
+          showToast('Tidak dapat mengunduh gambar di browser ini');
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (views.bebas.classList.contains('active')) {
+          resizeFreeCanvas();
+        }
+      });
+
+      // Initial stage setup
+      renderNumberStage();
+      renderLetterStage();
+    })();
+  </script>
+</body>
+</html>
